@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lazada Bathtub Comparison - Thailand 2026</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 32px;
+      font-size: 0.9rem;
+    }
+    .verdict {
+      background: linear-gradient(135deg, #065f46, #064e3b);
+      border: 1px solid #10b981;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+    }
+    .verdict h2 {
+      color: #34d399;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .verdict p { color: #a7f3d0; line-height: 1.6; }
+    .verdict a { color: #6ee7b7; font-weight: 600; }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin: 32px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #334155;
+    }
+    .original-tag {
+      display: inline-block;
+      background: #dc2626;
+      color: white;
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      vertical-align: middle;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .winner-tag {
+      display: inline-block;
+      background: #16a34a;
+      color: white;
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      vertical-align: middle;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      margin-bottom: 32px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    thead th {
+      background: #1e293b;
+      padding: 12px 14px;
+      text-align: left;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+    tbody td {
+      padding: 10px 14px;
+      border-top: 1px solid #1e293b;
+      vertical-align: top;
+    }
+    tbody tr:hover { background: #1e293b; }
+    tbody tr.original { background: #1c1917; opacity: 0.7; }
+    tbody tr.original:hover { opacity: 1; }
+    tbody tr.recommended { background: #052e16; }
+
+    .price { color: #f97316; font-weight: 700; font-size: 1rem; }
+    .price-original { color: #78716c; text-decoration: line-through; font-size: 0.8rem; }
+    .rating { color: #facc15; font-weight: 600; }
+    .reviews { color: #94a3b8; }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .badge-green { background: #064e3b; color: #6ee7b7; }
+    .badge-red { background: #450a0a; color: #fca5a5; }
+    .badge-blue { background: #172554; color: #93c5fd; }
+    .badge-yellow { background: #422006; color: #fde047; }
+
+    a.product-link {
+      color: #60a5fa;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a.product-link:hover { text-decoration: underline; }
+
+    /* Size variants detail */
+    .sizes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .size-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .size-card h4 { font-size: 0.9rem; margin-bottom: 6px; }
+    .size-card .dims { color: #94a3b8; font-size: 0.8rem; }
+    .size-card .weight { color: #64748b; font-size: 0.75rem; }
+
+    /* Reviews section */
+    .review-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-card .author { color: #94a3b8; font-size: 0.8rem; margin-bottom: 4px; }
+    .review-card .stars { color: #facc15; margin-bottom: 6px; }
+    .review-card .body { color: #cbd5e1; line-height: 1.5; font-size: 0.85rem; }
+    .review-card .date { color: #64748b; font-size: 0.75rem; margin-top: 6px; }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .pros, .cons {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .pros { border-left: 3px solid #22c55e; }
+    .cons { border-left: 3px solid #ef4444; }
+    .pros h3 { color: #22c55e; font-size: 0.9rem; margin-bottom: 8px; }
+    .cons h3 { color: #ef4444; font-size: 0.9rem; margin-bottom: 8px; }
+    .pros li, .cons li { margin-left: 16px; margin-bottom: 4px; font-size: 0.85rem; color: #cbd5e1; }
+
+    .footer {
+      text-align: center;
+      color: #475569;
+      font-size: 0.75rem;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid #1e293b;
+    }
+
+    @media (max-width: 768px) {
+      .pros-cons { grid-template-columns: 1fr; }
+      h1 { font-size: 1.3rem; }
+      table { font-size: 0.75rem; }
+      tbody td, thead th { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Lazada Thailand Bathtub Comparison</h1>
+  <p class="subtitle">Research compiled April 14, 2026 &mdash; prices & delivery to Ko Pha-ngan, Surat Thani</p>
+
+  <div class="verdict">
+    <h2>Verdict: Skip the rigid tub. Get the #1 best-seller.</h2>
+    <p>
+      The <a href="https://www.lazada.co.th/products/pdp-i4665719740.html" target="_blank">foldable 120x60x50cm bathtub</a>
+      at <strong>&#3647;559</strong> has <strong>812 reviews (4.9/5)</strong>, insulation to keep water warm, a cushion + backrest,
+      and folds flat for storage. Your original pick costs <strong>6x more</strong>, has <strong>zero reviews</strong>, is only 26-40cm deep (too shallow for soaking),
+      and ships from China with no warranty.
+    </p>
+  </div>
+
+  <!-- MAIN COMPARISON TABLE -->
+  <h2 class="section-title">Head-to-Head Comparison</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Rating</th>
+          <th>Reviews</th>
+          <th>Sold</th>
+          <th>Type</th>
+          <th>Material</th>
+          <th>Depth</th>
+          <th>Insulated</th>
+          <th>Includes</th>
+          <th>Shipping</th>
+          <th>Warranty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="recommended">
+          <td>
+            <a class="product-link" href="https://www.lazada.co.th/products/pdp-i4665719740.html" target="_blank">
+              Foldable Bathtub 120x60x50
+            </a>
+            <span class="winner-tag">Best Buy</span>
+          </td>
+          <td><span class="price">&#3647;559</span><br><span class="price-original">&#3647;1,000</span></td>
+          <td><span class="rating">4.9/5</span></td>
+          <td><span class="reviews">812</span></td>
+          <td>5,000+</td>
+          <td><span class="badge badge-green">Foldable</span></td>
+          <td>PVC, 6-layer insulation</td>
+          <td><strong>50cm</strong></td>
+          <td><span class="badge badge-green">Yes</span></td>
+          <td>Cushion, backrest, drain tube</td>
+          <td>Apr 18-21<br>&#3647;76 shipping</td>
+          <td>7-day return<br>6-mo warranty</td>
+        </tr>
+        <tr>
+          <td>
+            <a class="product-link" href="https://www.lazada.co.th/products/pdp-i5231338124.html" target="_blank">
+              Foldable Bathtub 120x55x50
+            </a>
+            <span class="badge badge-yellow">Runner-up</span>
+          </td>
+          <td><span class="price">&#3647;508</span><br><span class="price-original">&#3647;1,196</span></td>
+          <td><span class="rating">4.9/5</span></td>
+          <td><span class="reviews">51</span></td>
+          <td>629</td>
+          <td><span class="badge badge-green">Foldable</span></td>
+          <td>PVC, cotton-pearl exterior</td>
+          <td><strong>50cm</strong></td>
+          <td><span class="badge badge-green">Yes</span></td>
+          <td>Cushion, backrest, drain</td>
+          <td>Apr 18-21<br>&#3647;104 shipping</td>
+          <td>7-day return</td>
+        </tr>
+        <tr>
+          <td>
+            <a class="product-link" href="https://www.lazada.co.th/products/pdp-i5156453249.html" target="_blank">
+              Foldable Bathtub 120x55x50 (v2)
+            </a>
+          </td>
+          <td><span class="price">&#3647;559</span><br><span class="price-original">&#3647;999</span></td>
+          <td><span class="rating">4.8/5</span></td>
+          <td><span class="reviews">32</span></td>
+          <td>278</td>
+          <td><span class="badge badge-green">Foldable</span></td>
+          <td>PVC, cotton-pearl exterior</td>
+          <td><strong>50cm</strong></td>
+          <td><span class="badge badge-green">Yes</span></td>
+          <td>Cushion, backrest</td>
+          <td>Apr 18-21<br>&#3647;98 shipping</td>
+          <td>7-day return</td>
+        </tr>
+        <tr class="original">
+          <td>
+            <a class="product-link" href="https://www.lazada.co.th/products/large-thick-plastic-bathtub-i16092350265-s126761522511.html" target="_blank">
+              Large Thick Plastic Bathtub (rigid)
+            </a>
+            <span class="original-tag">Your Pick</span>
+          </td>
+          <td><span class="price">&#3647;1,564</span><br><span class="price-original">&#3647;3,451</span></td>
+          <td><span class="reviews">N/A</span></td>
+          <td><span class="reviews">0</span></td>
+          <td>0</td>
+          <td><span class="badge badge-red">Rigid</span></td>
+          <td>Thick plastic</td>
+          <td>26-40cm</td>
+          <td><span class="badge badge-red">No</span></td>
+          <td>Drain tube only</td>
+          <td>Apr 21-25<br>&#3647;154 shipping</td>
+          <td><span class="badge badge-red">No warranty</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ORIGINAL PRODUCT SIZES -->
+  <h2 class="section-title">Original Product &mdash; All Size Variants <span class="original-tag">Your Pick</span></h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Size (LxWxH)</th>
+          <th>Color</th>
+          <th>Weight</th>
+          <th>Depth</th>
+          <th>Drain Hole</th>
+          <th>Note</th>
+          <th>Price</th>
+          <th>Delivery</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>100 x 60 x 26 cm</td>
+          <td>White / Red</td>
+          <td>~2.55 kg</td>
+          <td class="badge badge-red" style="display:table-cell">26cm</td>
+          <td>No hole</td>
+          <td>With tube, may drip</td>
+          <td><span class="price">&#3647;1,564</span></td>
+          <td>Apr 21-25</td>
+        </tr>
+        <tr>
+          <td>118 x 65 x 28 cm</td>
+          <td>White / Red</td>
+          <td>~3.7 kg</td>
+          <td>28cm</td>
+          <td>No hole</td>
+          <td>With tube, may drip</td>
+          <td><span class="price">&#3647;1,564</span></td>
+          <td>Apr 21-25</td>
+        </tr>
+        <tr>
+          <td>130 x 70 x 35 cm</td>
+          <td>White / Red</td>
+          <td>~4.75 kg</td>
+          <td>35cm</td>
+          <td>No hole</td>
+          <td>With tube, may drip</td>
+          <td><span class="price">&#3647;1,564</span></td>
+          <td>Apr 21-25</td>
+        </tr>
+        <tr>
+          <td>140 x 68 x 29 cm</td>
+          <td>White / Red</td>
+          <td>~4.25 kg</td>
+          <td>29cm</td>
+          <td>No hole</td>
+          <td>With tube, may drip</td>
+          <td><span class="price">&#3647;1,564</span></td>
+          <td>Apr 21-25</td>
+        </tr>
+        <tr>
+          <td>145 x 72 x 40 cm</td>
+          <td>White / Red</td>
+          <td>~6 kg</td>
+          <td>40cm</td>
+          <td>No hole</td>
+          <td>With tube, may drip</td>
+          <td><span class="price">&#3647;1,564</span></td>
+          <td>Apr 21-25</td>
+        </tr>
+        <tr>
+          <td>160 x 74 x 36 cm</td>
+          <td>White / Red</td>
+          <td>~6.5 kg</td>
+          <td>36cm</td>
+          <td>No hole</td>
+          <td>With tube, may drip</td>
+          <td><span class="price">&#3647;1,564</span></td>
+          <td>Apr 21-25</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RECOMMENDED PRODUCT SIZES -->
+  <h2 class="section-title">Best Buy &mdash; Foldable Bathtub Variants <span class="winner-tag">Recommended</span></h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Size (LxWxH)</th>
+          <th>Styles</th>
+          <th>Depth</th>
+          <th>Material</th>
+          <th>Price</th>
+          <th>Delivery</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="recommended">
+          <td>Foldable Bathtub #1<br><span style="color:#94a3b8;font-size:0.75rem">812 reviews, 4.9/5</span></td>
+          <td><strong>120 x 60 x 50 cm</strong></td>
+          <td>1 variant (cushion+backrest)</td>
+          <td><span class="badge badge-green">50cm</span></td>
+          <td>PVC, 6-layer insulated</td>
+          <td><span class="price">&#3647;559</span></td>
+          <td>Apr 18-21<br>&#3647;76 ship</td>
+          <td><a class="product-link" href="https://www.lazada.co.th/products/pdp-i4665719740.html" target="_blank">View</a></td>
+        </tr>
+        <tr>
+          <td>Foldable Bathtub #2<br><span style="color:#94a3b8;font-size:0.75rem">51 reviews, 4.9/5</span></td>
+          <td><strong>120 x 55 x 50 cm</strong></td>
+          <td>1 variant (cushion+backrest)</td>
+          <td><span class="badge badge-green">50cm</span></td>
+          <td>PVC, cotton-pearl wrap</td>
+          <td><span class="price">&#3647;508</span></td>
+          <td>Apr 18-21<br>&#3647;104 ship</td>
+          <td><a class="product-link" href="https://www.lazada.co.th/products/pdp-i5231338124.html" target="_blank">View</a></td>
+        </tr>
+        <tr>
+          <td>Foldable Bathtub #3<br><span style="color:#94a3b8;font-size:0.75rem">32 reviews, 4.8/5</span></td>
+          <td><strong>120 x 55 x 50 cm</strong></td>
+          <td>2 variants: star / cow pattern</td>
+          <td><span class="badge badge-green">50cm</span></td>
+          <td>PVC, cotton-pearl wrap</td>
+          <td><span class="price">&#3647;559</span></td>
+          <td>Apr 18-21<br>&#3647;98 ship</td>
+          <td><a class="product-link" href="https://www.lazada.co.th/products/pdp-i5156453249.html" target="_blank">View</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- REVIEW HIGHLIGHTS -->
+  <h2 class="section-title">Review Highlights &mdash; #1 Best Seller (812 reviews)</h2>
+
+  <div class="pros-cons">
+    <div class="pros">
+      <h3>What buyers love</h3>
+      <ul>
+        <li>Easy to assemble, folds in 10 seconds</li>
+        <li>6-layer insulation keeps water warm</li>
+        <li>Cushion and backrest very comfortable</li>
+        <li>Perfect for small bathrooms &amp; condos</li>
+        <li>Supports up to 300kg weight</li>
+        <li>198 photo/video reviews</li>
+        <li>14 repeat customers</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h3>Watch out for</h3>
+      <ul>
+        <li>Joints can be a bit loose on some units</li>
+        <li>Hinges may come undone when folding (reported by 1 buyer)</li>
+        <li>120cm length &mdash; tall adults may not fully stretch out</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="review-card">
+    <div class="author">9***0</div>
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="body">This is a good product. It arrived very fast. I can use it. I will recommend to my friends. Thank you seller. It is a very good quality. Totally recommend.</div>
+    <div class="date">Dec 7, 2025</div>
+  </div>
+
+  <div class="review-card">
+    <div class="author">Ping The Ironchef</div>
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+    <div class="body">The joints are a bit loose, hinges come undone easily making folding difficult. But overall usable, no leaking. (ข้อต่อหลวมไปหน่อยหลุดง่ายมาก ทำให้การพับเก็บลำบาก ควรให้ข้อต่อกระชับกว่านี้ โดยรวมใช้ได้ แช่ได้น้ำไม่รั่ว)</div>
+    <div class="date">Oct 13, 2023</div>
+  </div>
+
+  <div class="review-card">
+    <div class="author">Chanakarn</div>
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="body">Safety: Strong and durable. Durability: Looks good, long-lasting. Ease of use: Convenient, easy to assemble. Love it so much! Body aches got much better after soaking. The strap broke after a while &mdash; contacted shop, they sent a replacement. Great service!</div>
+    <div class="date">Mar 3, 2025</div>
+  </div>
+
+  <div class="review-card">
+    <div class="author">รัตยา ผ.</div>
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="body">Removable features are convenient. Excellent quality. Perfect size for adults. Highly recommended. Durable and strong materials. Easy and convenient to install.</div>
+    <div class="date">Mar 19, 2025</div>
+  </div>
+
+  <h2 class="section-title">Review Highlights &mdash; #2 Runner-up (51 reviews)</h2>
+
+  <div class="review-card">
+    <div class="author">น***.</div>
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="body">Made with fabric material for strength. Easy to assemble, not difficult. Comes with all parts and accessories. Back cushion is comfortable to sit on. (ใช้วัสดุเป็นผ้าให้แข็งแรง ประกอบง่าย ไม่ยาก มีชิ้นส่วนและอุปกรณ์มาให้ครบ หมอนรองหลังนั่งสบาย)</div>
+    <div class="date">Feb 5, 2025</div>
+  </div>
+
+  <div class="review-card">
+    <div class="author">Mary Ceres Brunia</div>
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="body">It's easy to install anywhere and convenient to bring when traveling for fun. It's quite durable.</div>
+    <div class="date">Mar 1, 2025</div>
+  </div>
+
+  <div class="review-card">
+    <div class="author">tanayosc</div>
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="body">Beautiful, good materials. Worth the price, not expensive. Gooooooood! (สวย วัสดุดี พอได้ ชอบเพราะสมราคาไม่แพง)</div>
+    <div class="date">Apr 10, 2025</div>
+  </div>
+
+  <!-- SAVINGS CALCULATOR -->
+  <h2 class="section-title">Savings Summary</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Original (Rigid)</th>
+          <th>#1 Best Buy (Foldable)</th>
+          <th>You Save</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Product price</td>
+          <td>&#3647;1,564</td>
+          <td>&#3647;559</td>
+          <td><span style="color:#22c55e;font-weight:700">&#3647;1,005</span></td>
+        </tr>
+        <tr>
+          <td>Shipping</td>
+          <td>&#3647;154</td>
+          <td>&#3647;76</td>
+          <td><span style="color:#22c55e;font-weight:700">&#3647;78</span></td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td><strong>&#3647;1,718</strong></td>
+          <td><strong>&#3647;635</strong></td>
+          <td><span style="color:#22c55e;font-weight:700;font-size:1.1rem">&#3647;1,083 (63% off)</span></td>
+        </tr>
+        <tr>
+          <td>Delivery</td>
+          <td>Apr 21-25 (7-11 days)</td>
+          <td>Apr 18-21 (4-7 days)</td>
+          <td><span style="color:#22c55e">3-4 days faster</span></td>
+        </tr>
+        <tr>
+          <td>Soak depth</td>
+          <td>26-40cm (shallow)</td>
+          <td>50cm (full soak)</td>
+          <td><span style="color:#22c55e">+10-24cm deeper</span></td>
+        </tr>
+        <tr>
+          <td>Reviews</td>
+          <td>0</td>
+          <td>812 (4.9/5)</td>
+          <td><span style="color:#22c55e">812 more reviews</span></td>
+        </tr>
+        <tr>
+          <td>Warranty</td>
+          <td>None</td>
+          <td>7-day return + 6-mo</td>
+          <td><span style="color:#22c55e">Has warranty</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    <p>Prices and availability as of April 14, 2026. Delivery estimates to Ko Pha-ngan, Surat Thani 84280.</p>
+    <p>Built with Claude Code. Not affiliated with Lazada.</p>
+  </div>
+
+</body>
+</html>
